@@ -81,7 +81,7 @@ To remove a package's links: `stow -D -t "$HOME" umbriel`.
 
 ## 🖼️ Wallpapers
 
-Wallpapers live in a separate repository to keep this one light: **[wallpapers](https://github.com/Caio-Gomes-CET26/wallpapers)**.
+Wallpapers live in a separate repository to keep this one light: **[wallpapers](https://github.com/Caio-Gomes-CET26/dotfiles/tree/main/wallpapers)**.
 
 ---
 
