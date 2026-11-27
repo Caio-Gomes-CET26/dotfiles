@@ -1,3 +1,4 @@
+# dotfiles
 <!-- Palette: Rosé Pine (dark) / Rosé Pine Dawn (light) -->
 
 <div align="center">
@@ -81,7 +82,7 @@ To remove a package's links: `stow -D -t "$HOME" umbriel`.
 
 ## 🖼️ Wallpapers
 
-Wallpapers live in a separate repository to keep this one light: **[wallpapers](https://github.com/Caio-Gomes-CET26/dotfiles/tree/main/wallpapers)**.
+Wallpapers live in a separate repository to keep this one light: **[wallpapers](https://github.com/Caio-Gomes-CET26/wallpapers)**.
 
 ---
 
