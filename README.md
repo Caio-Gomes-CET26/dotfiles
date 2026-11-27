@@ -46,11 +46,11 @@
 ```text
 dotfiles/
 ├── kde-plasma/      # backup of my previous setup (not stowed automatically)
-├── umbriel/         # ~/.config/umbriel/config.toml
 ├── noctalia/        # Noctalia settings
 ├── quickshell/      # my own QML experiments
-├── shell/           # shell config, aliases
 ├── screenshots/
+├── shell/           # shell config, aliases
+├── umbriel/         # ~/.config/umbriel/config.toml
 ├── install.sh
 └── .gitignore
 ```
