@@ -1,0 +1,10 @@
+default partial alphanumeric_keys
+xkb_symbols "custom_interrog" {
+    include "br(abnt2)"
+
+    // Substitui o Shift + O (que faz o :) por Interrogação (?)
+    key <AD09> { [ o, O, question, question ] };
+
+    // Substitui a tecla de ponto e vírgula (;) por Barra (/)
+    key <AB10> { [ slash, question, slash, dead_question ] };
+};
