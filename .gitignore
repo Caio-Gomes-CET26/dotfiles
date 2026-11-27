@@ -1,0 +1,12 @@
+# Secrets: never commit these
+*.key
+*.pem
+id_*
+.env
+*.token
+secrets/
+
+# Local junk
+*.log
+*.swp
+.DS_Store
