@@ -34,9 +34,9 @@
 | | |
 |---|---|
 | **OS** | CachyOS |
-| **Compositor** | Umbriel *(migrating from KDE Plasma)* |
+| **Compositor** | Umbriel *(niri as an alternative; migrating from KDE Plasma)* |
 | **Shell** | Noctalia (Quickshell) |
-| **Config formats** | TOML (Umbriel) · QML (Quickshell) |
+| **Config formats** | TOML (Umbriel, Noctalia) · KDL (niri) · QML (Quickshell) |
 | **Palettes** | Rosé Pine · Gruvbox · Tokyo Night · Ayu · Catppuccin Latte |
 
 ---
@@ -45,44 +45,72 @@
 
 ```text
 dotfiles/
-├── kde-plasma/      # backup of my previous setup (not stowed automatically)
-├── noctalia/        # Noctalia settings
+├── fish/            # fish config
+├── kde-plasma/      # backup of my previous setup (only used with --kde / --all)
+├── niri/            # niri config (alternative compositor)
+├── noctalia/        # Noctalia config, templates and settings
+├── qt/              # qt5ct / qt6ct theme
 ├── quickshell/      # my own QML experiments
 ├── screenshots/
-├── shell/           # shell config, aliases
-├── umbriel/         # ~/.config/umbriel/config.toml
-├── install.sh
+├── session/         # environment variables and xdg-desktop-portal config
+├── shell/           # shell config, aliases, Kitty
+├── umbriel/         # Umbriel config and keybinds
+├── files.sh         # list of individual files (used by install.sh and sync.sh)
+├── install.sh       # repo -> system
+├── sync.sh          # system -> repo
 └── .gitignore
 ```
 
-Each folder mirrors `$HOME`, so `umbriel/.config/umbriel/config.toml` ends up at `~/.config/umbriel/config.toml`. The links are managed with [GNU Stow](https://www.gnu.org/software/stow/).
+Files are **copied**, not symlinked. Whole folders (`noctalia`, `quickshell`, `umbriel`, `shell/kitty`) go to `~/.config/<name>`, and the individual files listed in `files.sh` (niri, fish, qt, session, Noctalia's `settings.toml`) go to their own places.
+
+Paths that contain a home directory are stored as `@HOME@` in the repo. `install.sh` replaces it with your real home, and `sync.sh` does the reverse.
 
 ---
 
 ## 🚀 Install
 
+> [!NOTE]
+> The script only copies configs. Install Umbriel, Noctalia, niri and the other programs first.
+
 > [!WARNING]
-> Stow refuses to overwrite existing files. Back up your current configs first, and clone the repo into `~/dotfiles`.
+> Existing configs are overwritten. A backup of whatever was there is saved to `~/.dotfiles_backup_<date>`.
 
 ```bash
-sudo pacman -S stow git
+sudo pacman -S git
 git clone https://github.com/Caio-Gomes-CET26/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
-# everything at once
-./install.sh
-
-# or one package at a time
-stow -t "$HOME" umbriel
+./install.sh --noctalia   # Noctalia + Umbriel + niri + fish + Qt + session + Kitty + XKB
+./install.sh --kde        # KDE Plasma + XKB + Kitty
+./install.sh --all        # everything
+./install.sh              # no option: asks which one
 ```
 
-To remove a package's links: `stow -D -t "$HOME" umbriel`.
+---
+
+## 🔄 Keeping the repo updated
+
+After changing something on your machine, copy the configs back into the repo:
+
+```bash
+./sync.sh --noctalia      # or --kde / --all
+git diff                  # review before committing
+git add -A && git commit -m "Update configs"
+```
+
+`sync.sh` only updates files that already exist in the repo, so caches and generated files stay out. Add a new config file to the repo by hand once, and the sync takes over from there.
 
 ---
 
 ## 🖼️ Wallpapers
 
 Wallpapers live in a separate repository to keep this one light: **[wallpapers](https://github.com/Caio-Gomes-CET26/wallpapers)**.
+
+---
+
+## 🙏 Credits
+
+The niri, fish, Qt, session and part of the Noctalia/Umbriel setup are based on the dotfiles of **[AUTHOR NAME](LINK TO THE ORIGINAL REPO)**. Thanks!
 
 ---
 
