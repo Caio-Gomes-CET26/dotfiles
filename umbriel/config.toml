@@ -44,7 +44,7 @@ natural_scroll = true
 [input.mouse]
 # Perfil "flat" = movimento 1:1 do libinput.
 accel_profile = "flat"
-sensitivity = 0.0
+sensitivity = 0.8
 
 [input.focus]
 # Equivale ao focus-follows-mouse do niri: hover foca, sem refocar sozinho
@@ -68,9 +68,9 @@ hover_raises = true
 [layout]
 mode = "scrolling"
 gap = 10
-extent_presets = [0.5, 1.0]
+extent_presets = [0.5, 1]
 
-[layout.scrollig]
+[layout.scrolling]
 default_extent_fraction = 1.0
 
 # ────────────── Aparência ──────────────

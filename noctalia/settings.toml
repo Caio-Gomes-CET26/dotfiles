@@ -3,7 +3,7 @@ config_version = 20
 [audio]
 
 [bar.default]
-background_opacity = 0.69999998435378075
+background_opacity = 0.6999999843537807
 end = [
     "media",
     "SpacerMidia",
@@ -22,7 +22,7 @@ end = [
 margin_edge = 8
 margin_ends = 8
 padding = 16
-start = [ "launcher", "workspaces", "taskbar" ]
+start = [ "launcher", "workspaces", "taskbar", "bar" ]
 
 [brightness]
 enable_ddcutil = true
@@ -41,8 +41,13 @@ widget_order = []
 [dock]
 active_monitor_only = true
 concave_edge_corners = false
-icon_size = 40
+enabled = true
+icon_size = 31
+launcher_position = "start"
+margin_edge = 8
 radius = 80
+reserve_space = false
+smart_auto_hide = true
 
 [hot_corners.top_left]
 action = "window_switcher"
@@ -148,11 +153,11 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", 
         show_weather = true
 
 [notification]
-background_opacity = 0.69999998435378075
+background_opacity = 0.6999999843537807
 border = false
 
 [osd]
-background_opacity = 0.69999998435378075
+background_opacity = 0.6999999843537807
 border = false
 hide_delay_ms = 1000
 
@@ -168,7 +173,7 @@ flatpak_enabled = true
 update_mode = "terminal"
 
 [plugins]
-enabled = [ "yuuto/arch-updater" ]
+enabled = [ "yuuto/arch-updater", "kenn/keybind-cheatsheet", "ishan0121/wallpaper-deck" ]
 
 [shell]
 button_borders = false
@@ -209,20 +214,33 @@ telemetry_enabled = false
     show_shortcuts = false
 
 [theme]
-community_palette = "Oxocarbon"
+builtin = "Noctalia"
+community_palette = "Rose Pine Moon Alt"
 mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "umbriel" ]
-    community_ids = [ "claude-code", "discord", "obs", "opencode", "spotifast", "zapfast", "zed", "zen-browser" ]
+    community_ids = [ "claude-code", "opencode", "spotifast", "brave", "zen-browser", "discord", "zapfast", "blender", "zed", "obs" ]
 
 [wallpaper]
 directory = "@HOME@/Pictures/Wallpapers"
 
+    [wallpaper.default]
+    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+
+    [wallpaper.last]
+    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+
 [widget.SpacerMidia]
 type = "spacer"
+
+[widget.bar]
+type = "ishan0121/wallpaper-deck:bar"
 
 [widget.brightness]
 enabled = false
@@ -243,7 +261,7 @@ enabled = false
 glyph = "layout-grid-filled"
 
 [widget.media]
-font_scale = 0.90000000000000002
+font_scale = 0.9
 hide_when_no_media = true
 rotate_album_art = true
 show_progress = true
@@ -263,7 +281,7 @@ show_label = false
 
 [widget.widget]
 config_badge = false
-font_scale = 0.90000000000000002
+font_scale = 0.9
 font_weight = 700
 hide_on_empty = true
 type = "yuuto/arch-updater:widget"
