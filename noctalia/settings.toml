@@ -22,7 +22,7 @@ end = [
 margin_edge = 8
 margin_ends = 8
 padding = 16
-start = [ "launcher", "workspaces", "taskbar", "bar" ]
+start = [ "launcher", "workspaces", "taskbar", "bar", "current" ]
 
 [brightness]
 enable_ddcutil = true
@@ -45,6 +45,7 @@ enabled = true
 icon_size = 31
 launcher_position = "start"
 margin_edge = 8
+pinned = [ "vesktop", "brave-browser" ]
 radius = 80
 reserve_space = false
 smart_auto_hide = true
@@ -173,7 +174,7 @@ flatpak_enabled = true
 update_mode = "terminal"
 
 [plugins]
-enabled = [ "yuuto/arch-updater", "kenn/keybind-cheatsheet", "ishan0121/wallpaper-deck" ]
+enabled = [ "yuuto/arch-updater", "kenn/keybind-cheatsheet", "noctalia/wallpaper_depth", "thaer99ob/default-apps" ]
 
 [shell]
 button_borders = false
@@ -184,7 +185,6 @@ lang = "pt-BR"
 password_style = "random"
 popup_borders = false
 settings_window_translucent = true
-telemetry_enabled = false
 
     [shell.launcher]
     category_icons_only = true
@@ -216,7 +216,6 @@ telemetry_enabled = false
 [theme]
 builtin = "Noctalia"
 community_palette = "Rose Pine Moon Alt"
-mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
@@ -228,13 +227,13 @@ wallpaper_scheme = "m3-content"
 directory = "@HOME@/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
 
     [wallpaper.last]
-    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "@HOME@/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
 
 [widget.SpacerMidia]
 type = "spacer"
@@ -256,6 +255,9 @@ type = "clock"
 
 [widget.control-center]
 enabled = false
+
+[widget.current]
+type = "thaer99ob/default-apps:current"
 
 [widget.launcher]
 glyph = "layout-grid-filled"

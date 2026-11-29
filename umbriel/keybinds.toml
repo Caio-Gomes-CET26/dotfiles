@@ -17,7 +17,7 @@
 # ─── Aplicativos ───
 "Mod+Return"                        = { action = "spawn kitty", repeat = false }
 "Mod+B"                             = { action = "spawn zen-browser", repeat = false }
-"Mod+E"                             = { action = "spawn nautilus", repeat = false }
+"Mod+E"                             = { action = "spawn luciole", repeat = false }
 
 # ─── Noctalia ───
 "Mod"                         = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }

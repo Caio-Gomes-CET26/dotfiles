@@ -225,52 +225,49 @@ wallpaper_scheme = "m3-content"
 
         [theme.templates.user.fluxer]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/fluxer.css"
-        output_path = "/home/testes/.config/fluxer/themes/noctalia.css"
+        input_path = "@HOME@/.config/noctalia/templates/fluxer.css"
+        output_path = "@HOME@/.config/fluxer/themes/noctalia.css"
 
         [theme.templates.user.fzf-opts]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/fzf-opts"
-        output_path = "/home/testes/.config/fzf/noctalia-opts"
+        input_path = "@HOME@/.config/noctalia/templates/fzf-opts"
+        output_path = "@HOME@/.config/fzf/noctalia-opts"
 
         [theme.templates.user.niri-extra]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/niri-extra.kdl"
-        output_path = "/home/testes/.config/niri/noctalia-extra.kdl"
+        input_path = "@HOME@/.config/noctalia/templates/niri-extra.kdl"
+        output_path = "@HOME@/.config/niri/noctalia-extra.kdl"
 
         [theme.templates.user.openbot]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/openbot.json"
-        output_path = "/home/testes/.config/OpenBot/themes/noctalia.json"
+        input_path = "@HOME@/.config/noctalia/templates/openbot.json"
+        output_path = "@HOME@/.config/OpenBot/themes/noctalia.json"
 
         [theme.templates.user.papirus]
         enabled = true
         hook_async = true
-        input_path = "/home/testes/.config/noctalia/templates/papirus/colors"
-        output_path = "/home/testes/.config/noctalia/templates/papirus/colors-final"
-        post_hook = "bash /home/testes/.config/noctalia/templates/papirus/apply.sh"
+        input_path = "@HOME@/.config/noctalia/templates/papirus/colors"
+        output_path = "@HOME@/.config/noctalia/templates/papirus/colors-final"
+        post_hook = "bash @HOME@/.config/noctalia/templates/papirus/apply.sh"
 
         [theme.templates.user.qt5ct]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/qtct.conf"
-        output_path = "/home/testes/.config/qt5ct/colors/noctalia.conf"
+        input_path = "@HOME@/.config/noctalia/templates/qtct.conf"
+        output_path = "@HOME@/.config/qt5ct/colors/noctalia.conf"
 
         [theme.templates.user.qt6ct]
         enabled = true
-        input_path = "/home/testes/.config/noctalia/templates/qtct.conf"
-        output_path = "/home/testes/.config/qt6ct/colors/noctalia.conf"
+        input_path = "@HOME@/.config/noctalia/templates/qtct.conf"
+        output_path = "@HOME@/.config/qt6ct/colors/noctalia.conf"
 
 [wallpaper]
-directory = "/home/testes/Pictures/Wallpapers"
+directory = "@HOME@/Pictures/Wallpapers"
 
-    [wallpaper.default]
-    path = "/home/testes/Pictures/WallHaven/wallhaven-yqkl97.jpg"
-
-    [wallpaper.last]
-    path = "/home/testes/Pictures/WallHaven/wallhaven-yqkl97.jpg"
-
-    [wallpaper.monitors.HDMI-A-1]
-    path = "/home/testes/Pictures/WallHaven/wallhaven-yqkl97.jpg"
+    [wallpaper.automation]
+    enabled = true
+    interval_seconds = 900
+    order = "random"
+    recursive = true
 
 [widget.SpacerMidia]
 type = "spacer"
