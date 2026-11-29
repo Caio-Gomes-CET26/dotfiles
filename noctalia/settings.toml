@@ -227,13 +227,13 @@ wallpaper_scheme = "m3-content"
 directory = "@HOME@/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
 
     [wallpaper.last]
-    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "@HOME@/Pictures/Wallpapers/Anime/Mushoku Tensei/wallhaven-yx76jx.jpg"
+    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
 
 [widget.SpacerMidia]
 type = "spacer"

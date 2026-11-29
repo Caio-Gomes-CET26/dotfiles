@@ -32,9 +32,7 @@ XCURSOR_SIZE = "24"
 
 # ────────────── Entrada ──────────────
 [input.keyboard]
-# Sem layout aqui, vale o do sistema (localectl). Para forçar, por exemplo:
-# layout = "br"                      # ABNT2
-# layout = "us"  /  variant = "intl" # US International (dead keys)
+layout = "us,br"
 numlock_toggle = true
 
 [input.touchpad]

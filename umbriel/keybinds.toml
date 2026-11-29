@@ -29,6 +29,10 @@
 "Mod+Shift+Q"                       = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+V"                             = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
+# ─── Keyboard Layout ───
+"Mod+Space" = { action = "keyboard-layout-next", repeat = false }
+
+
 # ─── Estado da janela ───
 "Mod+T"                             = { action = "window-toggle-floating", repeat = false }
 "Mod+F"                             = { action = "window-toggle-maximize", repeat = false }
