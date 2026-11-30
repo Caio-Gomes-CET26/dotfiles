@@ -2,27 +2,67 @@ config_version = 20
 
 [audio]
 
-[bar.default]
-background_opacity = 0.6999999843537807
-end = [
-    "media",
-    "SpacerMidia",
-    "widget",
-    "tray",
-    "notifications",
-    "clipboard",
-    "network",
-    "bluetooth",
-    "volume",
-    "brightness",
-    "control-center",
-    "session",
-    "clock_2"
-]
-margin_edge = 8
-margin_ends = 8
-padding = 16
-start = [ "launcher", "workspaces", "taskbar", "bar", "current" ]
+[bar]
+order = [ "main" ]
+
+    [bar.default]
+    auto_hide = false
+    auto_hide_delay_ms = 0
+    auto_hide_reserve_space = false
+    background_opacity = 0.7
+    border = "outline_variant"
+    border_width = 0.0
+    capsule = false
+    capsule_border = "outline_variant"
+    capsule_border_width = 0.0
+    capsule_fill = "surface_container"
+    capsule_opacity = 1.0
+    capsule_radius = 8.0
+    capsule_thickness = 0.76
+    center = [ "clock", "activity", "bar_3" ]
+    compositor_blur = true
+    concave_edge_corners = true
+    contact_shadow = false
+    enabled = true
+    end = [
+        "media",
+        "SpacerMidia",
+        "widget",
+        "tray",
+        "notifications",
+        "clipboard",
+        "network",
+        "bluetooth",
+        "volume",
+        "brightness",
+        "control-center",
+        "session"
+    ]
+    font_family = ""
+    font_scale = 1.0
+    font_weight = 700
+    hover_highlight = true
+    layer = "top"
+    margin_edge = 0
+    margin_ends = 100
+    margin_opposite_edge = 0
+    padding = 25
+    panel_overlap = 1
+    position = "top"
+    radius = 12
+    radius_bottom_left = 12
+    radius_bottom_right = 12
+    radius_top_left = 12
+    radius_top_right = 12
+    reserve_space = true
+    scale = 1.0
+    shadow = false
+    show_on_workspace_switch = false
+    show_tooltip = true
+    smart_auto_hide = false
+    start = [ "launcher", "workspaces", "taskbar", "current", "settings_launcher" ]
+    thickness = 35
+    widget_spacing = 15
 
 [brightness]
 enable_ddcutil = true
@@ -39,19 +79,50 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
-active_monitor_only = true
-concave_edge_corners = false
+active_monitor_only = false
+active_opacity = 1.0
+active_scale = 1.0
+auto_hide = false
+auto_hide_reveal_delay_ms = 250
+background_opacity = 0.7
+border = "outline_variant"
+border_width = 0.0
+colorize_icons = false
+compositor_blur = true
+concave_edge_corners = true
+cross_axis_padding = 8
 enabled = true
-icon_size = 31
+icon_saturation = 1.0
+icon_shadow = true
+icon_size = 30
+inactive_opacity = 0.5
+inactive_scale = 0.85
+item_spacing = 6
+launcher_custom_image = ""
+launcher_custom_image_colorize = false
+launcher_icon = "grid-dots"
 launcher_position = "start"
-margin_edge = 8
-pinned = [ "vesktop", "brave-browser" ]
-radius = 80
+layer = "top"
+magnification = true
+magnification_scale = 1.45
+main_axis_padding = 16
+margin_edge = 0
+margin_ends = 100
+pinned = [ "cachyos-pi", "vesktop", "brave-browser" ]
+position = "bottom"
+radius = 16
+radius_bottom_left = 16
+radius_bottom_right = 16
+radius_top_left = 16
+radius_top_right = 16
 reserve_space = false
+shadow = true
+show_dots = true
+show_instance_count = true
+show_running = true
 smart_auto_hide = true
 
 [hot_corners.top_left]
-action = "window_switcher"
 
 [idle]
 pre_action_fade_seconds = 0
@@ -59,10 +130,20 @@ pre_action_fade_seconds = 0
 [location]
 auto_locate = true
 
+[lockscreen]
+blur_intensity = 0.0
+transition = [ "crt" ]
+transition_duration = 1500
+wallpaper = "@HOME@/Pictures/Wallpapers/Computer & TV/wallhaven-83vkwj.png"
+
 [lockscreen_widgets]
-enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", "lockscreen-login-box@WL-1" ]
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@WL-1",
+    "lockscreen-widget-0000000000000001"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -82,16 +163,17 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", 
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
+        background_opacity = 0.5
+        background_radius = 24.0
+        center_password_text = true
         input_opacity = 1.0
-        input_radius = 6.0
+        input_radius = 16.0
         layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -120,6 +202,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", 
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -148,10 +231,28 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1", 
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 224.0
+    box_width = 320.0
+    cx = 960.0
+    cy = 284.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_opacity = 0.0
+        background_radius = 5
+        clock_style = "digital"
+        color = "on_surface"
 
 [notification]
 background_opacity = 0.6999999843537807
@@ -174,7 +275,16 @@ flatpak_enabled = true
 update_mode = "terminal"
 
 [plugins]
-enabled = [ "yuuto/arch-updater", "kenn/keybind-cheatsheet", "noctalia/wallpaper_depth", "thaer99ob/default-apps" ]
+enabled = [
+    "yuuto/arch-updater",
+    "kenn/keybind-cheatsheet",
+    "noctalia/wallpaper_depth",
+    "thaer99ob/default-apps",
+    "noctalia/world_clock",
+    "hakanct/saved-desktop-widgets",
+    "noctalia/wallhaven",
+    "alexmnrs/github-activity"
+]
 
 [shell]
 button_borders = false
@@ -190,6 +300,7 @@ settings_window_translucent = true
     category_icons_only = true
     compact = true
     layout = "simple"
+    pinned = [ "cachyos-pi" ]
 
     [shell.panel]
     clipboard_position = "auto"
@@ -203,7 +314,7 @@ settings_window_translucent = true
     wallpaper_show_names = false
 
     [shell.screen_corners]
-    enabled = true
+    enabled = false
 
     [shell.screenshot]
     annotate = true
@@ -216,39 +327,51 @@ settings_window_translucent = true
 [theme]
 builtin = "Noctalia"
 community_palette = "Rose Pine Moon Alt"
+mode = "light"
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "umbriel" ]
-    community_ids = [ "claude-code", "opencode", "spotifast", "brave", "zen-browser", "discord", "zapfast", "blender", "zed", "obs" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "niri", "umbriel" ]
+    community_ids = [
+        "claude-code",
+        "opencode",
+        "spotifast",
+        "brave",
+        "zen-browser",
+        "discord",
+        "zapfast",
+        "blender",
+        "obsidian",
+        "zed",
+        "prismlauncher",
+        "steam",
+        "obs"
+    ]
 
 [wallpaper]
 directory = "@HOME@/Pictures/Wallpapers"
 
-    [wallpaper.default]
-    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
-
-    [wallpaper.last]
-    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
-
-    [wallpaper.monitors.HDMI-A-1]
-    path = "@HOME@/Pictures/Wallpapers/Nature/Digital Art/wallhaven-9oolmx.jpg"
-
 [widget.SpacerMidia]
 type = "spacer"
 
-[widget.bar]
-type = "ishan0121/wallpaper-deck:bar"
+[widget.activity]
+type = "alexmnrs/github-activity:activity"
+
+[widget.bar_2]
+show_clocks = true
+type = "noctalia/world_clock:bar"
+
+[widget.bar_3]
+show_clocks = true
+show_glyph = false
+type = "noctalia/world_clock:bar"
 
 [widget.brightness]
 enabled = false
 
-[widget.clock]
-format = "{:%a, %d %b}"
-
-    [widget.clock.actions]
-    left = "panel-toggle control-center"
+[widget.clock.actions]
+left = "panel-toggle control-center"
 
 [widget.clock_2]
 type = "clock"
@@ -271,9 +394,17 @@ show_progress = true
 [widget.network]
 show_label = false
 
+[widget.settings_launcher]
+scale = 0.8500000000000001
+type = "hakanct/saved-desktop-widgets:settings_launcher"
+
 [widget.taskbar]
+capsule_radius = 8
+font_weight = 500
 group_single_icon_per_app = true
-hide_empty_workspaces = true
+icon_scale = 1.2000000000000002
+inactive_opacity = 0.75
+window_title_max_width = 71
 
 [widget.tray]
 hidden = [ "opendeck" ]

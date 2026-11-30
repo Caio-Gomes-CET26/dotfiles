@@ -2,9 +2,10 @@
 # Copia as configs atuais do sistema para dentro do repo (o contrário do install.sh).
 # A sua home vira o marcador @HOME@, então o repo não guarda o seu nome de usuário.
 #
-# Só atualiza arquivos que JÁ existem no repo. Isso evita trazer cache e arquivos
-# gerados. Se criar um arquivo novo de config, copie ele na mão para o repo uma vez;
-# nas próximas vezes o sync cuida dele.
+# Nas pastas inteiras (noctalia, umbriel, quickshell, shell/kitty) ele só atualiza
+# arquivos que JÁ existem no repo. Isso evita trazer cache e arquivos gerados.
+# Arquivo novo: acrescente uma linha no files.sh (ou copie na mão uma vez).
+# O sync avisa no final quando acha arquivos novos no sistema.
 #
 # Uso: ./sync.sh [--noctalia | --kde | --all]
 # Depois: git status, git diff, git add -A, git commit
@@ -26,6 +27,17 @@ is_extra() {
     return 1
 }
 
+# Diz se um caminho do repo está na lista GENERATED_FILES (gerado pelo Noctalia)
+is_generated() {
+    local rel="$1" g
+    for g in "${GENERATED_FILES[@]}"; do
+        if [ "$g" = "$rel" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
 # Copia um arquivo do sistema para o repo. Em arquivos de texto, troca a home por @HOME@
 copy_to_repo() {
     local src="$1" dst="$2"
@@ -34,6 +46,17 @@ copy_to_repo() {
     if grep -qI . "$dst"; then
         sed -i "s|$HOME|@HOME@|g" "$dst"
     fi
+}
+
+# Tira do settings.toml os blocos do wallpaper atual. Com a troca automática eles
+# mudam a cada 15 minutos e só gerariam ruído no git diff.
+strip_wallpaper_state() {
+    local file="$1"
+    awk '
+        /^[[:space:]]*\[/ { skip = ($0 ~ /^[[:space:]]*\[wallpaper\.(default|last|monitors\.)/) }
+        !skip { print }
+    ' "$file" > "$file.tmp"
+    mv "$file.tmp" "$file"
 }
 
 # Atualiza, dentro de uma pasta do repo, cada arquivo que existe também no sistema
@@ -47,6 +70,9 @@ sync_dir() {
         if is_extra "$repo_dir/$rel"; then
             continue
         fi
+        if is_generated "$repo_dir/$rel"; then
+            continue
+        fi
         if [ -f "$sys_dir/$rel" ]; then
             copy_to_repo "$sys_dir/$rel" "$f"
         else
@@ -55,17 +81,48 @@ sync_dir() {
     done < <(find "$DOTFILES_DIR/$repo_dir" -type f)
 }
 
-# Arquivos individuais da lista EXTRA_FILES (niri, fish, qt, session, settings.toml)
+# Arquivos individuais da lista EXTRA_FILES (niri, fish, qt, session, shaders, settings.toml)
 sync_extra() {
-    local entry src dst
+    local entry src dst rel
     for entry in "${EXTRA_FILES[@]}"; do
+        rel="${entry%%:*}"
         src="$HOME/${entry#*:}"
-        dst="$DOTFILES_DIR/${entry%%:*}"
+        dst="$DOTFILES_DIR/$rel"
+        if is_generated "$rel" && [ -e "$dst" ]; then
+            continue
+        fi
         if [ -f "$src" ]; then
             copy_to_repo "$src" "$dst"
+            if [ "$rel" = "noctalia/settings.toml" ]; then
+                strip_wallpaper_state "$dst"
+            fi
         else
             echo "aviso: $src não existe, pulando" >&2
         fi
+    done
+}
+
+# Avisa de arquivos que existem no sistema e ainda não estão no repo
+warn_new_files() {
+    local pair repo_dir sys_dir f rel found=false
+    for pair in "umbriel:$HOME/.config/umbriel" "noctalia:$HOME/.config/noctalia"; do
+        repo_dir="${pair%%:*}"
+        sys_dir="${pair#*:}"
+        if [ ! -d "$sys_dir" ]; then
+            continue
+        fi
+        while IFS= read -r f; do
+            rel="${f#"$sys_dir"/}"
+            if [ ! -e "$DOTFILES_DIR/$repo_dir/$rel" ]; then
+                if [ "$found" = false ]; then
+                    echo ""
+                    echo "==> Arquivos novos no sistema que o repo ainda não tem."
+                    echo "    Para versionar, acrescente uma linha no files.sh e rode o sync de novo:"
+                    found=true
+                fi
+                echo "    $f"
+            fi
+        done < <(find "$sys_dir" -type f ! -name '*.bak*' ! -name 'colors-final' ! -name '.setup-complete')
     done
 }
 
@@ -109,6 +166,7 @@ sync_noctalia() {
     sync_extra
     sync_xkb
     sync_kitty
+    warn_new_files
 }
 
 # Antes de mandar para o GitHub: procura palavras que costumam indicar segredos

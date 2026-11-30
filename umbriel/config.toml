@@ -9,7 +9,7 @@
 files = ["keybinds.toml"]
 
 [include.optional]
-files = ["noctalia.toml"]
+files = ["noctalia-shaders.toml", "noctalia.toml"]
 
 # ────────────── Sessão ──────────────
 [general]
@@ -88,10 +88,42 @@ softness = 28
 offset_x = 0
 offset_y = 6
 
+# ────────────── Efeitos da Borda ──────────────
+[effects.preset.flag_trans]
+kind = "border"
+shader = "shaders/trans.glsl"
+animated = true
+
+[effects.preset.flag_lesbian]
+kind = "border"
+shader = "shaders/lesbian.glsl"
+animated = true
+
+[effects]
+border = "flag_trans"      # Padrão (aplicado na janela em foco)
+border_unfocused = true    # Permite desenhar efeitos em janelas sem foco
+screen = "screen_frame"
+
+[[window_rule]]
+match.is_focused = false
+border_effect = "flag_lesbian"
+
+# ────────────── Efeitos de Tela ──────────────
+[effects.preset.screen_frame]
+kind = "screen"
+shader = "shaders/screen-frame.glsl"
+palette = true
+
 # ────────────── Janelas ──────────────
 # Blur nas janelas sobre o wallpaper (o Noctalia cuida dos painéis).
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.app_id = "^org\\.gnome\\.Calculator$"
+default_floating = true
+default_floating_size_px = { width = 380, height = 560 }
+
 
 # Janela de configurações do Noctalia flutuante.
 [[window_rule]]
@@ -183,7 +215,7 @@ curve = "firme"
 
 # Janela "gelatina" ao arrastar com o mouse.
 [animation.windows_drag]
-physics = true
+physics = false
 stiffness = 80.0   # padrão 36 — maior = volta pro lugar mais rápido
 damping = 12.0     # padrão 6.5 — maior = balanço morre mais rápido
 coupling = 100.0

@@ -10,3 +10,4 @@ secrets/
 *.log
 *.swp
 .DS_Store
+*.bak

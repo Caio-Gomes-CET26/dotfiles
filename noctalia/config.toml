@@ -1,5 +1,6 @@
 [shell]
 polkit_agent = true
+telemetry_enabled = false
 
 # Template próprio: gradiente no anel de foco + sombra colorida no niri
 [theme.templates.user.niri-extra]
@@ -44,3 +45,22 @@ output_path = "@HOME@/.config/qt6ct/colors/noctalia.conf"
 enabled = true
 input_path = "@HOME@/.config/noctalia/templates/qtct.conf"
 output_path = "@HOME@/.config/qt5ct/colors/noctalia.conf"
+
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 900
+order = "random"
+recursive = true
+
+[widget.clock]
+format = "{:%a, %d %b}"
+
+[widget.taskbar]
+hide_empty_workspaces = true
+
+# Template próprio: moldura da tela do Umbriel (o Noctalia gera o screen-frame.glsl a partir do .tpl)
+[theme.templates.user.umbriel_frame]
+enabled = true
+input_path = "@HOME@/.config/noctalia/templates/screen-frame.glsl.tpl"
+output_path = "@HOME@/.config/umbriel/shaders/screen-frame.glsl"

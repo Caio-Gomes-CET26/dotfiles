@@ -18,14 +18,16 @@
 "Mod+Return"                        = { action = "spawn kitty", repeat = false }
 "Mod+B"                             = { action = "spawn zen-browser", repeat = false }
 "Mod+E"                             = { action = "spawn luciole", repeat = false }
+"Page_Up"                             = { action = "spawn flatpak run org.gnome.Calculator", repeat = false }
+"Page_Down"                             = { action = "spawn kate", repeat = false }
 
 # ─── Noctalia ───
 "Mod"                         = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Ctrl+Return"                   = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+S"                             = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+Ctrl+S"                        = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Mod+Shift+Return"                  = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker", repeat = false }
-"Mod+Alt+L"                         = { action = "spawn noctalia msg session lock", repeat = false }
+#"Mod+Shift+Return"                  = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker", repeat = false } #Colocado aqui para um futuro wallpaper panel
+"Mod+L"                         = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Shift+Q"                       = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+V"                             = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 
@@ -45,7 +47,7 @@
 "Mod+Left"                          = "window-focus-left"
 "Mod+H"                             = "window-focus-left"
 "Mod+Right"                         = "window-focus-right"
-"Mod+L"                             = "window-focus-right"
+"Mod+Alt+L"                             = "window-focus-right"
 "Mod+Up"                            = "window-focus-up"
 "Mod+K"                             = "window-focus-up"
 "Mod+Down"                          = "window-focus-down"
