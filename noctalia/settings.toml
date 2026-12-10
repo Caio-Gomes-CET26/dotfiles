@@ -30,18 +30,14 @@ order = [ "main" ]
         "widget",
         "tray",
         "notifications",
-        "clipboard",
-        "network",
-        "bluetooth",
         "volume",
-        "brightness",
         "control-center",
         "session",
         "keyboard_layout"
     ]
     font_family = ""
     font_scale = 1.0
-    font_weight = 700
+    font_weight = 500
     hover_highlight = true
     layer = "top"
     margin_edge = 0
@@ -61,9 +57,9 @@ order = [ "main" ]
     show_on_workspace_switch = false
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "workspaces", "taskbar", "bar", "shelf", "bar_4", "current", "widget_2", "widget_3", "widget_4", "cat" ]
+    start = [ "workspaces", "taskbar", "bar", "bar_4", "widget_4", "cat" ]
     thickness = 35
-    widget_spacing = 15
+    widget_spacing = 10
 
 [brightness]
 enable_ddcutil = true
@@ -454,5 +450,20 @@ type = "alexander/screen-toolkit:widget"
 type = "oldirtty/color_picker:widget"
 
 [widget.workspaces]
-pill_scale = 0.75
-show_labels = false
+activate_pill_size = 3.2
+change_color_on_hover = true
+empty_color = "#4A3B38"
+focused_color = "#FF6E51"
+hide_when_empty = false
+inactivate_pill_size = 0.85
+label_source = "id"
+labels_only_when_occupied = false
+max_label_chars = 2
+occupied_color = "#FFB8A8"
+pill_scale = 1.0
+separator = ""
+separator_color = "on_surface"
+show_icons = true
+show_labels = true
+style = "minimal"
+urgent_color = "error"
