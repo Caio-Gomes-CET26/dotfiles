@@ -33,6 +33,9 @@ EXTRA_FILES=(
     "umbriel/shaders/lesbian.glsl:.config/umbriel/shaders/lesbian.glsl"
     "umbriel/shaders/screen-frame.glsl:.config/umbriel/shaders/screen-frame.glsl"
 
+    # Umbriel Cursor
+    "umbriel/cursor.toml:.config/umbriel/cursor.toml"
+
     # fish
     "fish/conf.d/noctalia-fzf.fish:.config/fish/conf.d/noctalia-fzf.fish"
 

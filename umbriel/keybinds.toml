@@ -13,6 +13,8 @@
 "Ctrl+Alt+Delete"                   = { action = "session-quit", repeat = false }
 # Escape de emergência quando um jogo/app inibe atalhos.
 "Mod+Escape"                        = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Ctrl+Q" = { action = "window-kill", repeat = false }
+
 
 # ─── Aplicativos ───
 "Mod+Return"                        = { action = "spawn kitty", repeat = false }
@@ -25,15 +27,18 @@
 "Mod"                         = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Ctrl+Return"                   = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+S"                             = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Ctrl+S"                        = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Z"                        = { action = "spawn noctalia msg settings-toggle", repeat = false }
 #"Mod+Shift+Return"                  = { action = "spawn noctalia msg panel-toggle ishan0121/wallpaper-deck:picker", repeat = false } #Colocado aqui para um futuro wallpaper panel
 "Mod+L"                         = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Shift+Q"                       = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+V"                             = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+N"                       = { action = "spawn sh -c 'pkill -9 -x noctalia; pkill -9 -x noctalia-shell; pkill -9 -x qs; noctalia --daemon'", repeat = false }
+
+# ─── Screen Frame Keybinds ───
+"Mod+G"                         = {action = "effect-screen-toggle", repeat = false}
 
 # ─── Keyboard Layout ───
 "Mod+Space" = { action = "keyboard-layout-next", repeat = false }
-
 
 # ─── Estado da janela ───
 "Mod+T"                             = { action = "window-toggle-floating", repeat = false }
@@ -97,25 +102,25 @@
 "Mod+Alt+T"                         = { action = "layout-toggle-split", repeat = false }
 
 # ─── Workspaces ───
-"Mod+1"                             = "workspace-switch 1"
-"Mod+2"                             = "workspace-switch 2"
-"Mod+3"                             = "workspace-switch 3"
-"Mod+4"                             = "workspace-switch 4"
-"Mod+5"                             = "workspace-switch 5"
-"Mod+6"                             = "workspace-switch 6"
-"Mod+7"                             = "workspace-switch 7"
-"Mod+8"                             = "workspace-switch 8"
-"Mod+9"                             = "workspace-switch 9"
+"Mod+1"                             = "workspace-switch --index 1"
+"Mod+2"                             = "workspace-switch --index 2"
+"Mod+3"                             = "workspace-switch --index 3"
+"Mod+4"                             = "workspace-switch --index 4"
+"Mod+5"                             = "workspace-switch --index 5"
+"Mod+6"                             = "workspace-switch --index 6"
+"Mod+7"                             = "workspace-switch --index 7"
+"Mod+8"                             = "workspace-switch --index 8"
+"Mod+9"                             = "workspace-switch --index 9"
 
-"Mod+Ctrl+1"                        = "window-move-to-workspace 1"
-"Mod+Ctrl+2"                        = "window-move-to-workspace 2"
-"Mod+Ctrl+3"                        = "window-move-to-workspace 3"
-"Mod+Ctrl+4"                        = "window-move-to-workspace 4"
-"Mod+Ctrl+5"                        = "window-move-to-workspace 5"
-"Mod+Ctrl+6"                        = "window-move-to-workspace 6"
-"Mod+Ctrl+7"                        = "window-move-to-workspace 7"
-"Mod+Ctrl+8"                        = "window-move-to-workspace 8"
-"Mod+Ctrl+9"                        = "window-move-to-workspace 9"
+"Mod+Ctrl+1"                        = "window-move-to-workspace --index 1"
+"Mod+Ctrl+2"                        = "window-move-to-workspace --index 2"
+"Mod+Ctrl+3"                        = "window-move-to-workspace --index 3"
+"Mod+Ctrl+4"                        = "window-move-to-workspace --index 4"
+"Mod+Ctrl+5"                        = "window-move-to-workspace --index 5"
+"Mod+Ctrl+6"                        = "window-move-to-workspace --index 6"
+"Mod+Ctrl+7"                        = "window-move-to-workspace --index 7"
+"Mod+Ctrl+8"                        = "window-move-to-workspace --index 8"
+"Mod+Ctrl+9"                        = "window-move-to-workspace --index 9"
 
 "Mod+Tab"                           = "workspace-previous"
 "Mod+Ctrl+Tab"                      = "workspace-next"
@@ -138,7 +143,8 @@
 "Mod+Shift+P"                       = "dpms-off"
 
 # ─── Screenshots (pelo Noctalia) ───
-"Insert"                       = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Insert" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+
 "Ctrl+Shift+1"                      = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Ctrl+Shift+2"                      = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Ctrl+Shift+3"                      = { action = "spawn noctalia msg screenshot-window", repeat = false }

@@ -9,13 +9,13 @@
 files = ["keybinds.toml"]
 
 [include.optional]
-files = ["noctalia-shaders.toml", "noctalia.toml"]
+files = ["noctalia-shaders.toml", "cursor.toml", "noctalia.toml"]
 
 # ────────────── Sessão ──────────────
 [general]
 # Dica: com dois monitores, acrescente "xrandr --output <NOME> --primary" para
 # o XWayland (Steam e outros apps X) usar o monitor certo como primário.
-autostart = ["noctalia"]
+autostart = ["noctalia", "sh -c 'sleep 3 && flatpak run com.github.wwmm.easyeffects --gapplication-service'"]
 mod_key = "Super"
 show_cheatsheet = false
 
@@ -27,10 +27,11 @@ QT_QPA_PLATFORM = "wayland;xcb"
 QT_QPA_PLATFORMTHEME = "qt5ct"
 QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
 XDG_MENU_PREFIX = "arch-"
-XCURSOR_THEME = "Bibata-Modern-Ice"
-XCURSOR_SIZE = "24"
+# cursor plugin: XCURSOR_THEME = "Bibata-Modern-Ice"
+# cursor plugin: XCURSOR_SIZE = "24"
 
 # ────────────── Entrada ──────────────
+
 [input.keyboard]
 layout = "us,br"
 numlock_toggle = true
@@ -115,6 +116,14 @@ shader = "shaders/screen-frame.glsl"
 palette = true
 
 # ────────────── Janelas ──────────────
+
+# REAPER
+[[window_rule]]
+match.app_id = "^REAPER$"
+match.title = "Virtual MIDI keyboard"
+default_floating = true
+
+
 # Blur nas janelas sobre o wallpaper (o Noctalia cuida dos painéis).
 [[window_rule]]
 blur = true
