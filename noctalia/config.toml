@@ -59,8 +59,3 @@ format = "{:%a, %d %b}"
 [widget.taskbar]
 hide_empty_workspaces = true
 
-# Template próprio: moldura da tela do Umbriel (o Noctalia gera o screen-frame.glsl a partir do .tpl)
-[theme.templates.user.umbriel_frame]
-enabled = true
-input_path = "@HOME@/.config/noctalia/templates/screen-frame.glsl.tpl"
-output_path = "@HOME@/.config/umbriel/shaders/screen-frame.glsl"

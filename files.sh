@@ -25,13 +25,10 @@ EXTRA_FILES=(
     # Noctalia: estado da interface (fica fora do ~/.config)
     "noctalia/settings.toml:.local/state/noctalia/settings.toml"
 
-    # Noctalia: template da moldura da tela (o Noctalia gera o screen-frame.glsl a partir dele)
-    "noctalia/templates/screen-frame.glsl.tpl:.config/noctalia/templates/screen-frame.glsl.tpl"
 
-    # Umbriel: shaders da borda das janelas e da moldura da tela
+    # Umbriel: shaders da borda das janelas
     "umbriel/shaders/trans.glsl:.config/umbriel/shaders/trans.glsl"
     "umbriel/shaders/lesbian.glsl:.config/umbriel/shaders/lesbian.glsl"
-    "umbriel/shaders/screen-frame.glsl:.config/umbriel/shaders/screen-frame.glsl"
 
     # Umbriel Cursor
     "umbriel/cursor.toml:.config/umbriel/cursor.toml"
@@ -55,5 +52,4 @@ EXTRA_FILES=(
 # inicial, e o Noctalia regenera as cores certas quando aplica o tema.
 GENERATED_FILES=(
     "umbriel/noctalia.toml"
-    "umbriel/shaders/screen-frame.glsl"
 )

@@ -103,17 +103,10 @@ animated = true
 [effects]
 border = "flag_trans"      # Padrão (aplicado na janela em foco)
 border_unfocused = true    # Permite desenhar efeitos em janelas sem foco
-screen = "screen_frame"
 
 [[window_rule]]
 match.is_focused = false
 border_effect = "flag_lesbian"
-
-# ────────────── Efeitos de Tela ──────────────
-[effects.preset.screen_frame]
-kind = "screen"
-shader = "shaders/screen-frame.glsl"
-palette = true
 
 # ────────────── Janelas ──────────────
 
