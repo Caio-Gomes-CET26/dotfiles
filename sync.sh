@@ -48,15 +48,17 @@ copy_to_repo() {
     fi
 }
 
-# Tira do settings.toml os blocos do wallpaper atual. Com a troca automática eles
-# mudam a cada 15 minutos e só gerariam ruído no git diff.
-strip_wallpaper_state() {
+# Limpa o settings.toml antes de ele ir para o repo:
+#  - tira os blocos do wallpaper atual (mudam a cada 15 minutos e só gerariam ruído);
+#  - tira chaves de API e senhas que plugins guardam em texto puro (o repo é público).
+strip_settings_noise() {
     local file="$1"
     awk '
         /^[[:space:]]*\[/ { skip = ($0 ~ /^[[:space:]]*\[wallpaper\.(default|last|monitors\.)/) }
         !skip { print }
     ' "$file" > "$file.tmp"
     mv "$file.tmp" "$file"
+    sed -i -E '/^[[:space:]]*(api_key|apikey|token|access_token|refresh_token|secret|client_secret)[[:space:]]*=/d' "$file"
 }
 
 # Atualiza, dentro de uma pasta do repo, cada arquivo que existe também no sistema
@@ -94,7 +96,7 @@ sync_extra() {
         if [ -f "$src" ]; then
             copy_to_repo "$src" "$dst"
             if [ "$rel" = "noctalia/settings.toml" ]; then
-                strip_wallpaper_state "$dst"
+                strip_settings_noise "$dst"
             fi
         else
             echo "aviso: $src não existe, pulando" >&2

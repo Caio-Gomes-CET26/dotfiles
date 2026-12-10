@@ -274,7 +274,6 @@ hide_delay_ms = 1000
     media = false
 
 [plugin_settings."noctalia/wallhaven"]
-api_key = "mHcwEc7wwkYHROeaKd1LAlCx5nTQg1dU"
 download_dir = "@HOME@/Pictures/Wallpapers/Wallhaven"
 
 [plugin_settings."yuuto/arch-updater"]
